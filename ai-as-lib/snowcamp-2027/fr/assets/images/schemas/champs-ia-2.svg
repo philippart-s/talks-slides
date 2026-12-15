@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" font-family="Helvetica, Arial, sans-serif" font-weight="bold" text-anchor="middle">
+<circle cx="220.0" cy="250" r="180" fill="#fff3c4" stroke="#e8b400" stroke-width="5" stroke-dasharray="14 8"/>
+<text x="220.0" y="97" font-size="19" fill="#e8b400">Machine</text>
+<text x="220.0" y="118" font-size="19" fill="#e8b400">Learning (ML)</text>
+</svg>

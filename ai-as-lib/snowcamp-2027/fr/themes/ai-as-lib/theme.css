@@ -1,0 +1,119 @@
+/* Surcharges propres au talk « Développer avec l'IA… » (co-animé avec Matthieu Vincent, SnowCamp 2027) */
+:root:root {
+  --wx-footer-author: "@yodamad03 / @wildagsx";
+  --wx-footer-partner-height: 2.4vh;   /* même hauteur que le logo OVHcloud (PNG recadré sur le logo) */
+  --wx-cover-logo-height: 20vh;        /* logo SnowCamp de la couverture, à la taille du deck d'origine (45vh par défaut) */
+}
+
+/* Stéphane est encore chez OVHcloud pour ce talk : logo OVHcloud (622 × 100, repris du thème v1.0.0)
+   à la place d'Arkane Cloud dans le footer ; version blanche sur les slides `dark`.
+   Sélecteurs préfixés par :root pour battre ceux du thème (.sd-slide.dark.sd-current ~ .footer .employer-logo). */
+:root .footer .employer-logo {
+  height: 2.4vh;
+  width: auto;
+  aspect-ratio: 622 / 100;
+  background: url(assets/OVHcloud_logo.png) left center / contain no-repeat;
+}
+:root .sd-slide.dark.sd-current ~ .footer .employer-logo {
+  background-image: url(assets/OVHcloud_logo_white.png);
+}
+
+/* couverture : logo SnowCamp plus bas, détaché du titre comme dans le deck d'origine */
+.sd-slide .cover-logo { margin-top: 14vh; }
+
+/* infos : slide centrée en sections (Wifi, Slides) ; les sous-titres (h3) en police de titre */
+.sd-slide.infos h3 { font-family: var(--wx-font-title); font-size: 7vw; line-height: 1.1; margin: 4vh 0 1vh; }
+.sd-slide.infos p { font-size: 3.6vw; line-height: 1.25; margin: 0.5vh 0; }
+.sd-slide.infos p + h3 { margin-top: 10vh; } /* espace entre deux sections */
+.sd-slide.infos.workspace h3 { margin-bottom: 10vh; } /* « Créons le workspace EasyLab » : titre détaché du lien */
+.sd-slide.infos.workspace p:has(> img.logo) { display: block; margin-top: 6vh; }
+.sd-slide.infos.workspace img.logo { display: inline; height: 1em; width: auto; vertical-align: -0.12em; margin: 0 0.15em; } /* logos GitHub / GitLab (Simple Icons, CC0) à la taille du texte */
+
+/* columns : slide-text en deux colonnes (template @gouz/split), listes alignées en haut à gauche de chaque colonne */
+.sd-slide.slide-text.columns .split { align-items: flex-start; }
+.sd-slide.slide-text.columns .split > div { justify-content: flex-start; align-items: flex-start; }
+.sd-slide.slide-text.columns .split ul { width: auto; margin-top: 0; font-size: var(--wx-list-compact-size); }
+.sd-slide.slide-text.columns .split ul ul { font-size: 0.9em; }
+.sd-slide.slide-text.columns .split > div:first-child { width: 58%; }
+.sd-slide.slide-text.columns .split > div:last-child { width: 42%; }
+
+/* section : intercalaire sans photo, titre seul centré au milieu de la slide */
+.sd-slide.section { justify-content: center; padding-top: 0; }
+.sd-slide.section h2 { text-align: center; margin: 0 auto; }
+
+/* champs : « Les différents champs de l'IA » (colonnes) — schéma à gauche, définitions à droite,
+   le terme de chaque définition (gras) dans la couleur de son cercle (tools/champs_ia.py) */
+.sd-slide.columns.champs .split > div:first-child { width: 34%; align-items: center; }
+.sd-slide.columns.champs .split > div:last-child { width: 66%; }
+/* schéma en calques superposés (un cercle par SVG, tools/champs_ia.py) : l'IA (paragraphe + calque 1) est affichée
+   dès l'arrivée ; le calque N+1 apparaît avec la ligne N de la liste `steps` (le plugin @gouz/steps pose .step-shown
+   sur chaque ligne révélée), même fondu que les lignes */
+.sd-slide.columns.champs .layers { display: grid; }
+.sd-slide.columns.champs .layer { grid-area: 1 / 1; width: 32vw; height: auto; opacity: 0; transition: opacity var(--animationSteps, var(--animationTimer)); }
+.sd-slide.columns.champs .layer:nth-child(1),
+.sd-slide.columns.champs:has(li:nth-child(1).step-shown) .layer:nth-child(2),
+.sd-slide.columns.champs:has(li:nth-child(2).step-shown) .layer:nth-child(3),
+.sd-slide.columns.champs:has(li:nth-child(3).step-shown) .layer:nth-child(4),
+.sd-slide.columns.champs:has(li:nth-child(4).step-shown) .layer:nth-child(5),
+.sd-slide.columns.champs:has(li:nth-child(5).step-shown) .layer:nth-child(6) { opacity: 1; }
+@media print { .sd-slide.columns.champs .layer { opacity: 1; } }
+/* définitions : celle de l'IA en paragraphe (hors steps), les autres en liste, même aspect */
+.sd-slide.columns.champs .split ul { font-size: 1.45vw; margin: 0 2vw 0 0; }
+.sd-slide.columns.champs .split > div:last-child > p { font-size: 1.45vw; line-height: 1.4em; margin: 0 2vw 1.8vh 0; }
+.sd-slide.columns.champs .split li { line-height: 1.4em; margin-bottom: 1.8vh; }
+.sd-slide.columns.champs .split > div:last-child > p strong { color: #3a3a3a; }
+.sd-slide.columns.champs li:nth-child(1) strong { color: #c99a00; }
+.sd-slide.columns.champs li:nth-child(2) strong { color: #f08a4b; }
+.sd-slide.columns.champs li:nth-child(3) strong { color: #e0475b; }
+.sd-slide.columns.champs li:nth-child(4) strong { color: #1f2a8a; }
+.sd-slide.columns.champs li:nth-child(5) strong { color: #7b3fd1; }
+
+/* « GPU vs CPU » : deux schémas côte à côte (tools/gpu_cpu.py), même largeur donc même taille d'émojis ;
+   la partie CPU est affichée dès l'arrivée, la partie GPU est l'unique ligne `steps` (révélée au clic) */
+.sd-slide.gpu-cpu .split { align-items: center; }
+.sd-slide.gpu-cpu .split > div { width: 50%; display: flex; justify-content: center; }
+.sd-slide.gpu-cpu .split ul { list-style: none; margin: 0; padding: 0; }
+.sd-slide.gpu-cpu .split li { margin: 0; padding: 0; }
+.sd-slide.gpu-cpu .split li::before, .sd-slide.gpu-cpu .split li::marker { content: none; }
+.sd-slide.gpu-cpu figure.duel { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.sd-slide.gpu-cpu figure.duel img { width: 40vw; height: auto; }
+.sd-slide.gpu-cpu figure.duel figcaption { font-family: var(--wx-font-title); font-size: 5vw; font-weight: 700; margin-top: 2vh; color: inherit; }
+
+/* « Les modèles » : trois cartes `cards` centrées, catégorie, icône (PNG du deck d'origine, fond blanc fondu dans la
+   carte), nom du modèle ; même bleu que les icônes. Les cartes sont des `li` : avec `steps`, elles apparaissent
+   l'une après l'autre */
+.sd-slide.models { --wx-card-color: #2350d2; }
+.sd-slide.models .cards-row { width: 84vw; margin: auto; gap: 3vw; padding: 0; list-style: none; }
+.sd-slide.models .card { margin: 0; display: flex; flex-direction: column; align-items: center; padding: 3vh 1.6vw 3.5vh; }
+.sd-slide.models .card h3 { text-align: center; font-size: 3.4vw; white-space: nowrap; }
+.sd-slide.models .card img { height: 22vh; width: auto; margin: 2vh 0; mix-blend-mode: multiply; }
+.sd-slide.models .card .ex { text-align: center; font-size: 2vw; margin: 0; }
+
+/* `schema` avec une image cliquable (<a><img></a>) : même place dans la grille du thème qu'une image seule */
+.sd-slide.schema > p:has(> a:only-child > img:only-child) { grid-row: 3; grid-column: 2; max-width: none; margin: 0; }
+.sd-slide.schema > p > a:only-child:has(> img) { display: block; }
+
+/* « Easy Lab » : la dernière ligne (appel aux retours) est détachée de la liste, comme dans le deck d'origine */
+.sd-slide.easylab > ul > li:last-child { margin-top: 6vh; }
+
+/* modificateur `title-blur` pour le template #photo : flou (et léger voile) derrière le titre, pour le lire sur une
+   photo chargée ; le titre devient un cartouche centré à sa taille */
+.sd-slide.title-blur:has(.photo-bg) h2 {
+  width: max-content; max-width: 90%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  padding: 1vh 2.5vw; border-radius: 2vw;
+  background: rgba(0, 0, 0, .3); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+
+/* qr-box : QR code (plugin @gouz/qrcode) avec son lien dessous, centrés ; taille par --ai-qr-box-size (26vw, marge blanche du QR code comprise) */
+.sd-slide .qr-box { display: flex; flex-direction: column; align-items: center; align-self: center; margin-top: 2vh; }
+.sd-slide .qr-box .sd-qrcode { width: var(--ai-qr-box-size, 26vw); }
+.sd-slide .qr-box .sd-qrcode svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.sd-slide .qr-box p { font-size: 1.8vw; margin: 1.5vh 0 0; }
+
+/* « Récupération du token » : liste à gauche (60 %), QR code et liens à droite (40 %) */
+.sd-slide.token .split { align-items: flex-start; }
+.sd-slide.token .split > div:first-child { width: 60%; }
+.sd-slide.token .split > div:last-child { width: 40%; display: flex; justify-content: center; }
+.sd-slide.token .split ul { width: auto; }
+.sd-slide.token .qr-box { --ai-qr-box-size: 20vw; margin-top: 0; }
+.sd-slide.token .qr-box p { text-align: center; word-break: break-all; max-width: 34vw; margin: 1vh 0; }

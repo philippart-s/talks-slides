@@ -1,5 +1,9 @@
 # Here you will find all my slides as code for my conferences
 
+## AI as Lib Workshop
+
+  - [SnowCamp 2027](./ai-as-lib/snowcamp-2027/)
+
 ## Dev containers
 
   - [AFUP Tours 2026](./dev-containers/afup-tours-2026/)

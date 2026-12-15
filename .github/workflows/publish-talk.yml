@@ -44,7 +44,7 @@ on:
         type: string
         default: "latest"
       theme-ref:
-        description: "Référence du thème : tag (ex. v1.0.0), branche ou SHA complet ; vide = branche par défaut"
+        description: "Référence du thème : tag (ex. v1.0.0), branche ou SHA complet ; vide = celle de [addons] du talk, sinon branche par défaut"
         type: string
         default: ""
       pdf:
@@ -127,22 +127,39 @@ jobs:
           chmod +x "$RUNNER_TEMP/slidesk/slidesk"
           echo "$RUNNER_TEMP/slidesk" >> "$GITHUB_PATH"
 
-      - name: Installer le thème
+      - name: Installer le thème et les addons
         env:
           TOKEN: ${{ secrets.TALKS_PUBLISH_TOKEN }}
         run: |
           set -euo pipefail
-          # équivalent de `slidesk theme install <url>[#ref]` : clone dans themes/<nom du dépôt>
-          dir="talk/${DECK_DIR}/themes/${THEME_REPO#*/}"
-          url="https://x-access-token:${TOKEN}@github.com/${THEME_REPO}.git"
-          if [ -z "$THEME_REF" ]; then
-            git clone --quiet --depth 1 "$url" "$dir"
-          else
-            # clone complet : la référence peut être un tag, une branche ou un SHA
+          deck="talk/${DECK_DIR}"
+          dir="${deck}/themes/${THEME_REPO#*/}"
+          url="https://github.com/${THEME_REPO}.git"
+          # le token pour les clones git de github.com (thème privé), y compris ceux faits par `slidesk install` ;
+          # retiré à la fin de l'étape, pour ne pas toucher aux opérations git suivantes
+          rewrite="url.https://x-access-token:${TOKEN}@github.com/.insteadOf"
+          git config --global --add "$rewrite" "https://github.com/"
+          git config --global --add "$rewrite" "git@github.com:"
+          trap 'git config --global --unset-all "$rewrite" || true' EXIT
+          if [ -n "$THEME_REF" ]; then
+            # version imposée par theme-ref (tag, branche ou SHA complet) : clone complet ;
+            # `slidesk install` laisse ensuite ce thème déjà installé tel quel
             git clone --quiet "$url" "$dir"
             git -C "$dir" -c advice.detachedHead=false checkout --quiet "$THEME_REF"
+            source="theme-ref ${THEME_REF}"
+          elif grep -v '^[[:space:]]*#' "${deck}/slidesk.toml" | grep -qF "github.com/${THEME_REPO}"; then
+            # thème déclaré dans la section [addons] du talk : installé par `slidesk install`, au #ref déclaré
+            source="[addons] du talk"
+          else
+            # talk sans thème dans [addons] : branche par défaut
+            git clone --quiet --depth 1 "$url" "$dir"
+            source="branche par défaut"
           fi
-          echo "Thème ${THEME_REPO} : ${THEME_REF:-branche par défaut} ($(git -C "$dir" rev-parse --short HEAD))" >> "$GITHUB_STEP_SUMMARY"
+          # SliDesk ≥ 2.29 : installe les addons listés dans [addons] (thème, plugins et templates du hub)
+          # qui manquent ; « nothing to install » pour un talk sans [addons] (addons commités dans son repo)
+          (cd "$deck" && slidesk install)
+          [ -d "$dir/.git" ] || { echo "::error::thème ${THEME_REPO} non installé dans ${dir}"; exit 1; }
+          echo "Thème ${THEME_REPO} : ${source} ($(git -C "$dir" describe --tags --always))" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Exporter chaque langue
         run: |

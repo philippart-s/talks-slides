@@ -5,6 +5,18 @@
   --wx-cover-logo-height: 20vh;        /* logo SnowCamp de la couverture, à la taille du deck d'origine (45vh par défaut) */
 }
 
+/* thème officiel SnowCamp (@lgatellier/snowcamp) : utilisé seulement pour la slide des sponsors. Sa CSS est globale :
+   on rétablit les couleurs du gabarit et on retire son filigrane, qui passe sous le footer */
+:root:root {
+  --sd-background-color: var(--wx-color-bg);
+  --sd-heading-color: var(--wx-color-text);
+  --sd-text-color: var(--wx-color-text);
+  --sd-primary-color: var(--wx-color-primary);
+}
+:root .sd-slide::after { content: none; }
+:root .sd-slide li p { text-align: inherit; }
+.sd-slide.sponsors img[src*="/cgi."] { filter: brightness(1.04); } /* JPG à fond gris très clair : ramené au blanc */
+
 /* Stéphane est encore chez OVHcloud pour ce talk : logo OVHcloud (622 × 100, repris du thème v1.0.0)
    à la place d'Arkane Cloud dans le footer ; version blanche sur les slides `dark`.
    Sélecteurs préfixés par :root pour battre ceux du thème (.sd-slide.dark.sd-current ~ .footer .employer-logo). */

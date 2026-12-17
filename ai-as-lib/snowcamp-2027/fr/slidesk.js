@@ -3,11 +3,11 @@ window.slidesk = {
   slides: [],
   animationTimer: 300,
   onSlideChange: () => {
-try { window.slidesk.prepareSteps(); } catch (e) { console.error("plugin @gouz__steps:", e); }
 try { window.slidesk.progressActive(); } catch (e) { console.error("plugin @gouz__progress:", e); }
 try { window.slidesk.plugin_number(); } catch (e) { console.error("plugin @gouz__number:", e); }
+try { window.slidesk.prepareSteps(); } catch (e) { console.error("plugin @gouz__steps:", e); }
   },
-  env: {"PLUGIN_NUMBER_FORMAT":"%n","CONF_NAME":"SnowCamp 2027","WIFI_SSID":"à renseigner","WIFI_PASSWORD":"à renseigner","SLIDES_URL":"https://ovh.to/snowcamp-2027","FEEDBACK_URL":"https://ovh.to/snowcamp-2027-feedback","SOURCE_URL":"https://ovh.to/vKv6xje","EASYLAB_URL":"https://easylab.labdevrel.ovh/","EASYLAB_PASSWORD":"à renseigner","slidesk":{"TITLE":"$$tab_title$$","WIDTH":1920,"deployed":true},"addons":{"plugins":["@gouz/steps","@gouz/qrcode","@gouz/number","@gouz/progress"],"templates":["@gouz/split"],"themes":["https://github.com/philippart-s/slidesk-theme-wildagsx.git#v1.1.0"]}},
+  env: {"PLUGIN_NUMBER_FORMAT":"%n","CONF_NAME":"SnowCamp 2027","WIFI_SSID":"à renseigner","WIFI_PASSWORD":"à renseigner","SLIDES_URL":"https://ovh.to/snowcamp-2027","FEEDBACK_URL":"https://ovh.to/snowcamp-2027-feedback","SOURCE_URL":"https://ovh.to/vKv6xje","EASYLAB_URL":"https://easylab.labdevrel.ovh/","EASYLAB_PASSWORD":"à renseigner","slidesk":{"TITLE":"$$tab_title$$","WIDTH":1920,"deployed":true},"addons":{"plugins":["@gouz/steps","@gouz/qrcode","@gouz/number","@gouz/progress"],"templates":["@gouz/split"],"themes":["https://github.com/philippart-s/slidesk-theme-wildagsx.git#v1.1.0","@lgatellier/snowcamp"]}},
   lang: "fr",
   lastAction: "",
   domain: "localhost",
